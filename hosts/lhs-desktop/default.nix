@@ -53,7 +53,6 @@
         "amdgpu"
         "thunderbolt"
       ];
-      verbose = false;
     };
 
     kernelParams = [
@@ -79,6 +78,7 @@
     };
   };
 
+  # Mouse
   services.ratbagd.enable = true;
 
   # Networking

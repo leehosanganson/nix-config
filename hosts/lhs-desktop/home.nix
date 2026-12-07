@@ -37,13 +37,7 @@
     (google-chrome.override { commandLineArgs = "--disable-background-timer-throttling --disable-renderer-backgrounding"; })
     discord
     obsidian
-    # (symlinkJoin {
-    #   name = "moonlight-fix";
-    #   paths = [ moonlight-qt ];
-    #   buildInputs = [ makeWrapper ];
-    #   postBuild = ''
-    #     wrapProgram $out/bin/moonlight \ --set FORCE_VAAPI 1 '';
-    # })
+    piper
     moonlight-qt
     bitwarden-desktop
     steam

@@ -5,11 +5,10 @@
     settings = {
       user.name = "Anson Lee";
       user.email = "leehosanganson@gmail.com";
-      extraConfig = {
-        init.defaultBranch = "main";
-        pull.rebase = false;
-        fetch.prune = true;
-      };
+      init.defaultBranch = "main";
+      init.defaultObjectFormat = "sha256";
+      pull.rebase = false;
+      fetch.prune = true;
     };
   };
 
