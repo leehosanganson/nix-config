@@ -31,6 +31,7 @@
     gh
     tldr
     opencode
+    claude-code
     hunk
     uv
     gnumake
