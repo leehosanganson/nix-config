@@ -14,6 +14,8 @@
       "litellm-code-completion-api-key" = { };
       "opencode-github-pat" = { };
       "fileshare-key" = { };
+      "langfuse-public-key" = { };
+      "langfuse-secret-key" = { };
     };
   };
 }

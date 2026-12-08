@@ -13,6 +13,8 @@
       "litellm-pi-api-key" = { };
       "litellm-code-completion-api-key" = { };
       "fileshare-key" = { };
+      "langfuse-public-key" = { };
+      "langfuse-secret-key" = { };
       "pve-terraform-api-token" = { };
     };
   };
