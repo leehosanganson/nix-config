@@ -19,6 +19,12 @@
     statix
     nixpkgs-fmt
 
+    # Go
+    gopls
+
+    # Python
+    pyright
+
     # plugins
     tree-sitter
     gdu
