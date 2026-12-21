@@ -25,6 +25,7 @@
     ../../modules/home/apps/herdr.nix
     ../../modules/home/apps/k8s.nix
     ../../modules/home/apps/syncthing.nix
+    ../../modules/home/apps/moonlight-mic.nix
 
     # Desktop
     ../../modules/home/desktop/hyprland
@@ -36,9 +37,8 @@
     ghostty
     (google-chrome.override { commandLineArgs = "--disable-background-timer-throttling --disable-renderer-backgrounding"; })
     discord
-    obsidian
+    (obsidian.override { electron = electron_43; }) # Electron 45 crashes Obsidian 1.15 (frame.origin)
     piper
-    moonlight-qt
     bitwarden-desktop
     steam
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
