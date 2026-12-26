@@ -7,7 +7,7 @@ let
     name = "factory-update";
     runtimeInputs = with pkgs; [ coreutils curl git jq nix systemd (callPackage ./quiet.nix { }) ];
     text = ''
-      repo="leehosanganson/factory-worker"
+      repo=leehosanganson/factory-worker
       unit=factory-worker-main.service
       profile=/nix/var/nix/profiles/system
       state=/var/lib/factory-update
@@ -21,21 +21,21 @@ let
       }
       manifest=$(image manifests/dev | jq -er '.manifests[] | select(.platform.architecture == "arm64") | .digest')
       config=$(image "manifests/$manifest" | jq -er .config.digest)
-      factory=$(image "blobs/$config" | jq -er '.config.Labels["org.opencontainers.image.revision"]')
+      build=$(image "blobs/$config" | jq -er '.config.Labels["org.opencontainers.image.revision"]')
       nix_config=$(head_of nix-config)
       dotfiles=$(head_of dotfiles)
-      for commit in "$factory" "$nix_config" "$dotfiles"; do
+      for commit in "$build" "$nix_config" "$dotfiles"; do
         [[ $commit =~ ^[0-9a-f]{40}$ ]] || { echo "a source names no commit"; exit 1; }
       done
 
-      new="factory:$factory nix-config:$nix_config dotfiles:$dotfiles"
+      new="factory:$build nix-config:$nix_config dotfiles:$dotfiles"
       [[ $new != "$(cat "$state/current" 2>/dev/null)" ]] || exit 0
       [[ $new != "$(cat "$state/skip" 2>/dev/null)" ]] || exit 0
 
       echo "building $new"
       system=$(nix build --extra-experimental-features 'nix-command flakes' --cores 2 --max-jobs 1 \
         --no-write-lock-file --out-link "$state/result" --print-out-paths \
-        --override-input factory "github:leehosanganson/factory/$factory" \
+        --override-input factory "github:leehosanganson/factory/$build" \
         --override-input dotfiles "github:leehosanganson/dotfiles/$dotfiles" \
         "github:leehosanganson/nix-config/$nix_config#nixosConfigurations.factory-vm.config.system.build.toplevel")
 
