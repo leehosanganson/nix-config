@@ -10,6 +10,7 @@
   programs.home-manager.enable = true;
 
   imports = [
+    ./factory-worker.nix
     ./sops.nix
     ../../modules/home/apps/dev.nix
     ../../modules/home/apps/herdr.nix

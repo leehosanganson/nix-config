@@ -1,0 +1,31 @@
+# The base image is only the first boot; hosts/factory-vm replaces it.
+images:
+  - location: "https://github.com/nixos-lima/nixos-lima/releases/download/v0.2.2/nixos-lima-v0.2.2-aarch64.qcow2"
+    arch: "aarch64"
+    digest: "sha256:dc40482a45929e4cf86ad57425e1c6ac1b376fd81111cc93ba3c9b34e7f900b6"
+
+vmType: "vz"
+arch: "aarch64"
+cpus: 4
+memory: "8GiB"
+disk: "40GiB"
+
+# No mounts, no port forwards, no guest agent. Only SSH reaches the guest, on the Mac's 127.0.0.1.
+plain: true
+mounts: []
+containerd:
+  system: false
+  user: false
+
+user:
+  name: "ansonlee"
+  comment: "ansonlee"
+  uid: 1000
+  home: "/home/ansonlee"
+
+ssh:
+  localPort: 60022
+  loadDotSSHPubKeys: false
+  forwardAgent: false
+
+propagateProxyEnv: false
