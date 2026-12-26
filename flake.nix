@@ -19,6 +19,21 @@
       url = "git+ssh://git@github.com/leehosanganson/sops.git";
       flake = false;
     };
+
+    # The Factory Worker's machine. It is on a stable release and updates itself (hosts/factory-vm/update.nix).
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixos-lima = {
+      url = "github:nixos-lima/nixos-lima/v0.2.2";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+    factory = {
+      url = "github:leehosanganson/factory";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+    dotfiles = {
+      url = "github:leehosanganson/dotfiles";
+      flake = false;
+    };
   };
   outputs = { nixpkgs, home-manager, nix-darwin, secrets, ... }@inputs: {
     nixosConfigurations.lhs-desktop = nixpkgs.lib.nixosSystem {
@@ -41,6 +56,11 @@
           };
         }
       ];
+    };
+    nixosConfigurations.factory-vm = inputs.nixpkgs-stable.lib.nixosSystem {
+      system = "aarch64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [ ./hosts/factory-vm ];
     };
     darwinConfigurations."mac-mini" = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
