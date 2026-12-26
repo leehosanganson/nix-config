@@ -20,23 +20,29 @@ let
     runtimeInputs = [ pkgs.openssh ];
     text = ''
       [[ -s ${token} ]] || { echo "sops has not decrypted the token yet"; exit 1; }
-      ssh -p 60022 -o BatchMode=yes -o ConnectTimeout=20 -o HostKeyAlias=factory-vm \
+      ssh -p 60022 -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o HostKeyAlias=factory-vm \
         -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=${home}/known_hosts \
         ansonlee@127.0.0.1 sudo factory-receive-claude-token < ${token}
     '';
   };
 
-  waitForStore = program: [ "/bin/sh" "-c" "/bin/wait4path /nix/store && exec ${lib.getExe program}" ];
+  # A path that stays the same, so an update of lima or of a script does not make launchd restart the machine.
+  run = program:
+    let path = "${config.home.profileDirectory}/bin/${program.name}";
+    in [ "/bin/sh" "-c" "/bin/wait4path ${path} && exec ${path}" ];
 in
 {
   sops.secrets."anthropic-oat" = { };
+
+  home.packages = [ machine sendToken ];
+  home.file."factory-vm/.keep".text = "";
 
   launchd.agents = {
     factory-vm = {
       enable = true;
       config = {
         Label = "io.factory.worker-vm";
-        ProgramArguments = waitForStore machine;
+        ProgramArguments = run machine;
         EnvironmentVariables = {
           LIMA_HOME = "${home}/state";
           PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
@@ -56,7 +62,7 @@ in
       enable = true;
       config = {
         Label = "io.factory.worker-secrets";
-        ProgramArguments = waitForStore sendToken;
+        ProgramArguments = run sendToken;
         RunAtLoad = true;
         StartInterval = 3600;
         ProcessType = "Background";

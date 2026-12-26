@@ -1,6 +1,6 @@
 # Nix configuration
 
-Nix flake for three hosts:
+Nix flake for four hosts:
 
 | Host | System | Flake target |
 | --- | --- | --- |
