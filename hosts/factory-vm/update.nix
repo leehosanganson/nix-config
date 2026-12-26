@@ -28,7 +28,7 @@ let
         [[ $commit =~ ^[0-9a-f]{40}$ ]] || { echo "a source names no commit"; exit 1; }
       done
 
-      new="factory $factory nix-config $nix_config dotfiles $dotfiles"
+      new="factory:$factory nix-config:$nix_config dotfiles:$dotfiles"
       [[ $new != "$(cat "$state/current" 2>/dev/null)" ]] || exit 0
       [[ $new != "$(cat "$state/skip" 2>/dev/null)" ]] || exit 0
 

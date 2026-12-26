@@ -7,6 +7,7 @@ Nix flake for three hosts:
 | `lhs-desktop` | NixOS, `x86_64-linux` | `nixosConfigurations.lhs-desktop` |
 | `lhs-mbp` | macOS, `aarch64-darwin` | `darwinConfigurations.lhs-mbp` |
 | `mac-mini` | macOS, `aarch64-darwin` | `darwinConfigurations.mac-mini` |
+| `factory-vm` | NixOS, `aarch64-linux`, a virtual machine on `mac-mini` | `nixosConfigurations.factory-vm` |
 
 ## Requirements
 
