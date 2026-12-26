@@ -7,7 +7,7 @@ let
     name = "factory-update";
     runtimeInputs = with pkgs; [ coreutils curl git jq nix systemd (callPackage ./quiet.nix { }) ];
     text = ''
-      repo=leehosanganson/factory-worker
+      repo="leehosanganson/factory-worker"
       unit=factory-worker-main.service
       profile=/nix/var/nix/profiles/system
       state=/var/lib/factory-update
