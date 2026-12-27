@@ -1,10 +1,18 @@
-{ lib, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 let
   entrance = "factory-worker.homelab.leehosanganson.dev";
   cluster = "192.168.1.250";
   # Not in /etc: agents can read that.
   secrets = "/var/lib/factory-worker-secret";
   state = "/var/lib/factory-worker/main";
+  gateway = "litellm.homelab.leehosanganson.dev";
+
+  # Pi's list of AI servers comes from dotfiles, but it asks HAProxy below, which adds the real key.
+  noKey = "HAProxy adds the key";
+  piModels = pkgs.writeText "pi-models.json" (builtins.toJSON (lib.recursiveUpdate
+    (lib.importJSON "${inputs.dotfiles}/pi/.pi/agent/models.json")
+    { providers.litellm = { baseUrl = "http://127.0.0.1:4000/v1"; apiKey = noKey; }; }));
+  piLogin = pkgs.writeText "pi-auth.json" (builtins.toJSON { litellm = { type = "api_key"; key = noKey; }; });
 in
 {
   nixpkgs.config.allowUnfreePredicate = p: lib.getName p == "claude-code";
@@ -13,6 +21,7 @@ in
     enable = true;
     instances.main = {
       environmentFiles = [ "${secrets}/agent.env" ];
+      environment.PI_CODING_AGENT_DIR = "${state}/pi";
       settings = {
         controller_base_url = "https://${entrance}";
         shared_secret_file = "${secrets}/shared";
@@ -28,6 +37,11 @@ in
           executable = lib.getExe pkgs.claude-code;
           repositories = [ "local" ];
         };
+        harness_profiles.pi = {
+          adapter = "pi";
+          executable = lib.getExe' pkgs.pi-coding-agent "pi";
+          repositories = [ "local" ];
+        };
         host_sandbox.enabled = true;
         limits = {
           job_timeout = "30m";
@@ -37,9 +51,18 @@ in
     };
   };
 
+  # Factory wants real files that only the Worker can read, not links.
+  systemd.services.factory-worker-main.preStart = ''
+    ${pkgs.coreutils}/bin/install -d -m 700 ${state}/pi
+    ${pkgs.coreutils}/bin/install -m 600 ${piModels} ${state}/pi/models.json
+    ${pkgs.coreutils}/bin/install -m 600 ${piLogin} ${state}/pi/auth.json
+  '';
+
   # The only way into the home network. Agents run as the same user as the Worker, so a plain opening to the
   # cluster would show them every application there. HAProxy passes on connections for Factory's Worker
-  # entrance only, and it is the only user that may open them.
+  # entrance, and to three addresses of the AI gateway. It is the only user that may open them. HAProxy writes the
+  # gateway's name and key into each request itself, so an agent can use the gateway but cannot read the key or reach
+  # another application through it.
   networking.hosts."127.0.0.1" = [ entrance ];
   services.haproxy = {
     enable = true;
@@ -57,8 +80,26 @@ in
         default_backend cluster
       backend cluster
         server cluster ${cluster}:443
+
+      frontend models
+        mode http
+        bind 127.0.0.1:4000
+        timeout client 30m
+        http-request deny unless { path /v1/chat/completions /v1/responses /v1/models }
+        http-request del-header x-litellm-api-key
+        http-request del-header api-key
+        http-request del-header x-api-key
+        http-request set-header Host ${gateway}
+        http-request set-header Authorization "Bearer %[env(LITELLM_API_KEY)]"
+        default_backend gateway
+      backend gateway
+        mode http
+        timeout server 30m
+        server gateway ${cluster}:443 ssl verify required ca-file /etc/ssl/certs/ca-bundle.crt sni str(${gateway}) verifyhost ${gateway}
     '';
   };
+  # The key arrives from the Mac (secrets.nix). Without it the gateway refuses Pi, and the Worker still connects.
+  systemd.services.haproxy.serviceConfig.EnvironmentFile = "-${secrets}/gateway.env";
   # After configuration.nix has made the chain: put this above its REJECT line.
   networking.firewall.extraCommands = lib.mkAfter ''
     iptables -I mac-host -d ${cluster} -p tcp --dport 443 -m owner --uid-owner haproxy -j RETURN

@@ -2,7 +2,6 @@
 # Runs the Factory Worker's Linux machine (hosts/factory-vm) on this Mac and hands it the secrets it needs.
 let
   home = "${config.home.homeDirectory}/factory-vm";
-  token = config.sops.secrets."anthropic-oat".path;
 
   machine = pkgs.writeShellApplication {
     name = "factory-vm";
@@ -15,14 +14,20 @@ let
     '';
   };
 
-  sendToken = pkgs.writeShellApplication {
-    name = "factory-send-claude-token";
+  sendSecrets = pkgs.writeShellApplication {
+    name = "factory-send-secrets";
     runtimeInputs = [ pkgs.openssh ];
     text = ''
-      [[ -s ${token} ]] || { echo "sops has not decrypted the token yet"; exit 1; }
-      ssh -p 60022 -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o HostKeyAlias=factory-vm \
-        -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=${home}/known_hosts \
-        ansonlee@127.0.0.1 sudo factory-receive-claude-token < ${token}
+      failed=0
+      send() {
+        [[ -s $2 ]] || { echo "sops has not decrypted $1 yet"; failed=1; return; }
+        ssh -p 60022 -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o HostKeyAlias=factory-vm \
+          -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=${home}/known_hosts \
+          ansonlee@127.0.0.1 sudo "factory-receive-$1" < "$2" || { echo "$1 was not sent"; failed=1; }
+      }
+      send claude-token ${config.sops.secrets."anthropic-oat".path}
+      send gateway-key ${config.sops.secrets."litellm-pi-api-key".path}
+      exit "$failed"
     '';
   };
 
@@ -33,8 +38,9 @@ let
 in
 {
   sops.secrets."anthropic-oat" = { };
+  sops.secrets."litellm-pi-api-key" = { };
 
-  home.packages = [ machine sendToken ];
+  home.packages = [ machine sendSecrets ];
   home.file."factory-vm/.keep".text = "";
 
   launchd.agents = {
@@ -57,12 +63,12 @@ in
       };
     };
 
-    # Every hour, so a new token reaches the machine by itself. The machine keeps the old file when nothing changed.
+    # Every hour, so a new key reaches the machine by itself. The machine keeps the old file when nothing changed.
     factory-secrets = {
       enable = true;
       config = {
         Label = "io.factory.worker-secrets";
-        ProgramArguments = run sendToken;
+        ProgramArguments = run sendSecrets;
         RunAtLoad = true;
         StartInterval = 3600;
         ProcessType = "Background";

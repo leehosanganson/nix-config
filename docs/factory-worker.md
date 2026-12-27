@@ -8,10 +8,14 @@
 | The machine: SSH, sandbox, Worker | `hosts/factory-vm/` |
 | Skills, sub-agents and instructions for Claude | `ai/.config/ai` in the `dotfiles` repository |
 | The Claude token | `anthropic-oat` in sops |
+| Pi's list of models | `pi/.pi/agent/models.json` in the `dotfiles` repository |
+| The key of the AI gateway for Pi | `litellm-pi-api-key` in sops |
 
 ## Secrets
 
-The Mac decrypts `anthropic-oat` and sends only that value into the machine, at login and then every hour. The age key never enters the machine. After changing the secret, run `./rebuild.sh --update-secrets` on the Mac.
+The Mac decrypts `anthropic-oat` and `litellm-pi-api-key` and sends only these two values into the machine, at login and then every hour. The age key never enters the machine. After changing one, run `./rebuild.sh --update-secrets` on the Mac.
+
+Agents see the Claude token, because Claude Code needs it. They never see the gateway key: Pi asks HAProxy inside the machine, and HAProxy adds the key. It passes on only `/v1/chat/completions`, `/v1/responses` and `/v1/models`. Every agent on the machine can use the gateway this way, so set a spending limit on that key in the gateway.
 
 The Worker's own Factory credentials were put in `/var/lib/factory-worker-secret` inside the machine by hand. A rebuild does not touch them; a new machine needs them again.
 
@@ -28,7 +32,7 @@ When `~/factory-vm/state/factory` is gone, the Mac creates a machine from a plai
 1. On the Mac, remove `~/factory-vm/known_hosts`, because the new machine has a new key.
 2. Sign in with `ssh -p 60022 127.0.0.1` and run `sudo nixos-rebuild switch --flake github:leehosanganson/nix-config#factory-vm`.
 3. Put `client.crt`, `client.key` and `shared` back in `/var/lib/factory-worker-secret`, owned by `factory-worker` and with mode 400.
-4. On the Mac, run `factory-send-claude-token`.
+4. On the Mac, run `factory-send-secrets`.
 
 ## Look inside
 
