@@ -6,6 +6,7 @@
 | --- | --- |
 | Start the machine at login and keep it running | `hosts/mac-mini/factory-worker.nix`, `hosts/mac-mini/factory-vm.yaml` |
 | The machine: SSH, sandbox, Worker | `hosts/factory-vm/` |
+| Tools agents can use to build and test (Go, Node, Chromium, PostgreSQL) | `hosts/factory-vm/tools.nix` |
 | Skills, sub-agents and instructions for Claude | `ai/.config/ai` in the `dotfiles` repository |
 | The Claude token | `anthropic-oat` in sops |
 | Pi's list of models | `pi/.pi/agent/models.json` in the `dotfiles` repository |
