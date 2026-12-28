@@ -17,12 +17,14 @@ in
     pkgs.chromium
     pkgs.curl
     pkgs.gawk
+    pkgs.gcc
     pkgs.gnumake
     pkgs.gnutar
     pkgs.go_1_26
     pkgs.gzip
     pkgs.jq
     pkgs.postgresql_18
+    pkgs.python3
     pkgs.ripgrep
   ];
   fonts.packages = [ pkgs.inter pkgs.dejavu_fonts ];
