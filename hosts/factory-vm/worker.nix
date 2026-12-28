@@ -44,7 +44,7 @@ in
         };
         host_sandbox.enabled = true;
         limits = {
-          job_timeout = "30m";
+          job_timeout = "2h";
           harness_output_bytes = 1048576;
         };
       };
