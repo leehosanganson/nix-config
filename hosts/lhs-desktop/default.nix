@@ -10,6 +10,7 @@
   imports =
     [
       ./variables.nix
+      ./factory-worker.nix
       ../../modules/nixos/gaming.nix
 
       # IME
