@@ -7,6 +7,7 @@ let
   state = "/var/lib/factory-worker/main";
   gateway = "litellm.homelab.leehosanganson.dev";
 
+  ai = "${inputs.dotfiles}/ai/.config/ai";
   # Pi's list of AI servers comes from dotfiles, but it asks HAProxy below, which adds the real key.
   noKey = "HAProxy adds the key";
   # Agents made in Factory name no model, and the sandbox hides Pi's settings, so Pi takes the first of the list.
@@ -25,6 +26,13 @@ let
     exec ${lib.getExe pkgs.codex} -c model=${piDefault} -c model_provider=litellm \
       -c 'model_providers.litellm={name="LiteLLM",base_url="http://127.0.0.1:4000/v1",env_key="CODEX_API_KEY",wire_api="responses",supports_websockets=false}' "$@"
   '';
+  # Pi reads no folder for the whole machine, and the sandbox hides its own. Text-only runs ask for no skills: leave them.
+  pi = pkgs.writeShellScriptBin "pi" ''
+    for arg in "$@"; do
+      case "$arg" in --no-skills|--list-models|--version) exec ${lib.getExe' pkgs.pi-coding-agent "pi"} "$@" ;; esac
+    done
+    exec ${lib.getExe' pkgs.pi-coding-agent "pi"} --append-system-prompt ${ai}/AGENTS.md --skill ${ai}/skills "$@"
+  '';
   piLogin = pkgs.writeText "pi-auth.json" (builtins.toJSON { litellm = { type = "api_key"; key = noKey; }; });
 in
 {
@@ -42,7 +50,7 @@ in
         client_cert_file = "${secrets}/client.crt";
         client_key_file = "${secrets}/client.key";
         worker_id = "mac-mini";
-        max_concurrent_jobs = 2;
+        max_concurrent_jobs = 3;
         require_harness_credentials = true;
         repositories.local = "${state}/checkouts/local";
         projects_folder = "${state}/projects";
@@ -53,7 +61,7 @@ in
         };
         harness_profiles.pi = {
           adapter = "pi";
-          executable = lib.getExe' pkgs.pi-coding-agent "pi";
+          executable = lib.getExe pi;
           repositories = [ "local" ];
         };
         harness_profiles.codex = {
