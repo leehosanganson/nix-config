@@ -17,7 +17,7 @@ in
     age.sshKeyPaths = [ ];
     gnupg.sshKeyPaths = [ ];
     secrets = {
-      factory-worker-secret = {
+      factory-remote-worker-secret = {
         owner = "factory-worker";
         restartUnits = [ worker ];
       };
@@ -39,7 +39,7 @@ in
     settings = {
       worker_id = "lhs-desktop";
       max_concurrent_jobs = 1;
-      shared_secret_file = config.sops.secrets.factory-worker-secret.path;
+      shared_secret_file = config.sops.secrets.factory-remote-worker-secret.path;
       client_cert_file = "${tls}/client.crt";
       client_key_file = "${tls}/client.key";
     };

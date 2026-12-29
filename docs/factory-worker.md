@@ -4,7 +4,7 @@
 
 `hosts/lhs-desktop/factory-worker.nix` runs one job at a time. The desktop and the Mac's virtual machine share `modules/nixos/factory-worker.nix` for their agent profiles, instructions, skills, tools and gateway. On the desktop the system-wide agent settings are mounted only inside the Worker service. The host sandbox does not isolate agents from the network. The desktop does not have the virtual machine's outbound network restrictions.
 
-Run `sudo nixos-rebuild switch --flake .#lhs-desktop --cores 2 --max-jobs 1` from the checkout. System sops-nix uses the desktop's existing age identity to install `factory-worker-secret`, `anthropic-oat` and `litellm-pi-api-key`. Only HAProxy gets the gateway key among these services. The Worker contacts the Controller directly over HTTPS. No incoming port is needed.
+Run `sudo nixos-rebuild switch --flake .#lhs-desktop --cores 2 --max-jobs 1` from the checkout. System sops-nix uses the desktop's existing age identity to install `factory-remote-worker-secret`, `anthropic-oat` and `litellm-pi-api-key`. Only HAProxy gets the gateway key among these services. The Worker contacts the Controller directly over HTTPS. No incoming port is needed.
 
 On first start, `factory-worker-tls` creates a separate client identity. Have the ingress administrator add **only** `/var/lib/factory-worker-tls/client.crt` to the trusted client certificates for `factory-worker.homelab.leehosanganson.dev`, keeping the Mac's trust. Until then the desktop cannot connect. Never send `client.key`. Renew before the certificate expires (one year). See Factory's `docs/features/kubernetes.md`, “A certificate for the Worker”.
 
