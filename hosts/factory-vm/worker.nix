@@ -28,7 +28,7 @@ in
         client_cert_file = "${secrets}/client.crt";
         client_key_file = "${secrets}/client.key";
         worker_id = "mac-mini";
-        max_concurrent_jobs = 1;
+        max_concurrent_jobs = 2;
         require_harness_credentials = true;
         repositories.local = "${state}/checkouts/local";
         projects_folder = "${state}/projects";
