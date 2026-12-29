@@ -20,6 +20,11 @@ let
       models = assert piOrder.right != [ ]; piOrder.right ++ piOrder.wrong;
     };
   }));
+  # Codex opens a websocket first, which the gateway has not, so it gets a server entry of its own.
+  codex = pkgs.writeShellScriptBin "codex" ''
+    exec ${lib.getExe pkgs.codex} -c model=${piDefault} -c model_provider=litellm \
+      -c 'model_providers.litellm={name="LiteLLM",base_url="http://127.0.0.1:4000/v1",env_key="CODEX_API_KEY",wire_api="responses",supports_websockets=false}' "$@"
+  '';
   piLogin = pkgs.writeText "pi-auth.json" (builtins.toJSON { litellm = { type = "api_key"; key = noKey; }; });
 in
 {
@@ -30,6 +35,7 @@ in
     instances.main = {
       environmentFiles = [ "${secrets}/agent.env" ];
       environment.PI_CODING_AGENT_DIR = "${state}/pi";
+      environment.CODEX_API_KEY = "haproxy-adds-the-key";
       settings = {
         controller_base_url = "https://${entrance}";
         shared_secret_file = "${secrets}/shared";
@@ -48,6 +54,11 @@ in
         harness_profiles.pi = {
           adapter = "pi";
           executable = lib.getExe' pkgs.pi-coding-agent "pi";
+          repositories = [ "local" ];
+        };
+        harness_profiles.codex = {
+          adapter = "codex";
+          executable = lib.getExe codex;
           repositories = [ "local" ];
         };
         host_sandbox.enabled = true;
