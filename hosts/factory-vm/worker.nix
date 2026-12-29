@@ -9,9 +9,17 @@ let
 
   # Pi's list of AI servers comes from dotfiles, but it asks HAProxy below, which adds the real key.
   noKey = "HAProxy adds the key";
-  piModels = pkgs.writeText "pi-models.json" (builtins.toJSON (lib.recursiveUpdate
-    (lib.importJSON "${inputs.dotfiles}/pi/.pi/agent/models.json")
-    { providers.litellm = { baseUrl = "http://127.0.0.1:4000/v1"; apiKey = noKey; }; }));
+  # Agents made in Factory name no model, and the sandbox hides Pi's settings, so Pi takes the first of the list.
+  piDefault = "chatgpt/gpt-6.3-astra";
+  piList = lib.importJSON "${inputs.dotfiles}/pi/.pi/agent/models.json";
+  piOrder = lib.partition (m: m.id == piDefault) piList.providers.litellm.models;
+  piModels = pkgs.writeText "pi-models.json" (builtins.toJSON (lib.recursiveUpdate piList {
+    providers.litellm = {
+      baseUrl = "http://127.0.0.1:4000/v1";
+      apiKey = noKey;
+      models = assert piOrder.right != [ ]; piOrder.right ++ piOrder.wrong;
+    };
+  }));
   piLogin = pkgs.writeText "pi-auth.json" (builtins.toJSON { litellm = { type = "api_key"; key = noKey; }; });
 in
 {
