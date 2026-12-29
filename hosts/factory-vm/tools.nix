@@ -24,6 +24,7 @@ in
     pkgs.gzip
     pkgs.jq
     pkgs.postgresql_18
+    pkgs.procps
     pkgs.python3
     pkgs.ripgrep
   ];
