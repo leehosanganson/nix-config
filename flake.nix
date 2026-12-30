@@ -20,15 +20,16 @@
       flake = false;
     };
 
-    # The Factory Worker's machine. It is on a stable release and updates itself (hosts/factory-vm/update.nix).
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixos-lima = {
-      url = "github:nixos-lima/nixos-lima/v0.2.2";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+    # The Factory Workers. Their setup lives in homelab, in nixos/factory-worker. rebuild.sh takes the newest.
+    factory-worker = {
+      url = "github:leehosanganson/homelab?dir=nixos/factory-worker";
+      inputs.dotfiles.follows = "dotfiles";
+      inputs.factory.follows = "factory";
     };
+    # Only until the machine on the Mac has moved to homelab: its present updater names this input.
     factory = {
       url = "github:leehosanganson/factory";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      inputs.nixpkgs.follows = "factory-worker/nixpkgs";
     };
     dotfiles = {
       url = "github:leehosanganson/dotfiles";
@@ -57,11 +58,8 @@
         }
       ];
     };
-    nixosConfigurations.factory-vm = inputs.nixpkgs-stable.lib.nixosSystem {
-      system = "aarch64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [ ./hosts/factory-vm ];
-    };
+    # Only until the machine on the Mac has moved to homelab by itself.
+    nixosConfigurations.factory-vm = inputs.factory-worker.nixosConfigurations.factory-vm;
     darwinConfigurations."mac-mini" = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       specialArgs = { inherit inputs; secretsPath = secrets; };

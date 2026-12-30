@@ -7,9 +7,9 @@ let
 in
 {
   imports = [
-    ./factory-worker-update.nix
+    inputs.factory-worker.nixosModules.self-update
     inputs.sops-nix.nixosModules.sops
-    (import ../../modules/nixos/factory-worker.nix { inherit gatewayPort; privateAgentConfig = true; })
+    (inputs.factory-worker.lib.worker { inherit gatewayPort; privateAgentConfig = true; })
   ];
 
   sops = {

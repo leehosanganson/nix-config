@@ -31,6 +31,8 @@ fi
 
 # Stage
 git pull origin main
+# The newest Factory Worker setup, and the skills and agents of dotfiles.
+nix flake update factory-worker dotfiles
 git add .
 
 # Rebuild

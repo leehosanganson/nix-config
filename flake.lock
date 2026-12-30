@@ -88,7 +88,8 @@
       "inputs": {
         "nix-darwin": "nix-darwin",
         "nixpkgs": [
-          "nixpkgs-stable"
+          "factory-worker",
+          "nixpkgs"
         ]
       },
       "locked": {
@@ -102,6 +103,33 @@
       "original": {
         "owner": "leehosanganson",
         "repo": "factory",
+        "type": "github"
+      }
+    },
+    "factory-worker": {
+      "inputs": {
+        "dotfiles": [
+          "dotfiles"
+        ],
+        "factory": [
+          "factory"
+        ],
+        "nixos-lima": "nixos-lima",
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "dir": "nixos/factory-worker",
+        "lastModified": 1798651256,
+        "narHash": "sha256-gZMzXkdjK5mtbVK1RIOKOks20dLUAe9F2mmoQb8uzno=",
+        "owner": "leehosanganson",
+        "repo": "homelab",
+        "rev": "947275057f2ea96eda16ff8676db1854da4cc407",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nixos/factory-worker",
+        "owner": "leehosanganson",
+        "repo": "homelab",
         "type": "github"
       }
     },
@@ -258,6 +286,7 @@
       "inputs": {
         "nixlib": "nixlib",
         "nixpkgs": [
+          "factory-worker",
           "nixos-lima",
           "nixpkgs"
         ]
@@ -280,7 +309,8 @@
       "inputs": {
         "nixos-generators": "nixos-generators",
         "nixpkgs": [
-          "nixpkgs-stable"
+          "factory-worker",
+          "nixpkgs"
         ],
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
@@ -300,22 +330,6 @@
       }
     },
     "nixpkgs": {
-      "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs-stable": {
       "locked": {
         "lastModified": 1797992934,
         "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
@@ -347,6 +361,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1792116957,
         "narHash": "sha256-EjZqHKObBfIOeHZnMRVV87HB3pPq/WBkmRJWyFxmZu8=",
         "owner": "NixOS",
@@ -361,7 +391,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1785454630,
         "narHash": "sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH+zRHqg8=",
@@ -377,7 +407,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1794890597,
         "narHash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc=",
@@ -422,11 +452,10 @@
       "inputs": {
         "dotfiles": "dotfiles",
         "factory": "factory",
+        "factory-worker": "factory-worker",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin_2",
-        "nixos-lima": "nixos-lima",
-        "nixpkgs": "nixpkgs",
-        "nixpkgs-stable": "nixpkgs-stable",
+        "nixpkgs": "nixpkgs_2",
         "secrets": "secrets",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
@@ -451,7 +480,7 @@
     },
     "sops-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1795471345,
@@ -476,7 +505,7 @@
         "firefox-gnome-theme": "firefox-gnome-theme",
         "flake-parts": "flake-parts",
         "gnome-shell": "gnome-shell",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_4",
         "nur": "nur",
         "systems": "systems",
         "tinted-kitty": "tinted-kitty",
@@ -580,7 +609,7 @@
     },
     "zen-browser": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1795091293,
