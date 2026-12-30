@@ -1,5 +1,5 @@
 { config, lib, pkgs, ... }:
-# Runs the Factory Worker's Linux machine (hosts/factory-vm) on this Mac and hands it the secrets it needs.
+# Runs the Factory Worker's Linux machine (homelab nixos/factory-worker/vm) on this Mac and hands it the secrets it needs.
 let
   home = "${config.home.homeDirectory}/factory-vm";
 

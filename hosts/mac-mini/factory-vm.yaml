@@ -1,4 +1,4 @@
-# The base image is only the first boot; hosts/factory-vm replaces it.
+# The base image is only the first boot; homelab nixos/factory-worker/vm replaces it.
 images:
   - location: "https://github.com/nixos-lima/nixos-lima/releases/download/v0.2.2/nixos-lima-v0.2.2-aarch64.qcow2"
     arch: "aarch64"
