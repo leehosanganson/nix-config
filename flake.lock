@@ -71,11 +71,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1797864427,
-        "narHash": "sha256-f9nPzaFr+2T1jkWx05DCJMOTIJCrTej2qBalq+EMHSM=",
+        "lastModified": 1798636659,
+        "narHash": "sha256-eanxmCxw63CqBi8r6XWY7vn0Jxw3HSM+hpo7o681I3k=",
         "owner": "leehosanganson",
         "repo": "dotfiles",
-        "rev": "4b89e2586d298f8bb478d6efdff26f7403a495ca",
+        "rev": "86b134426a5baeffbb89469748a44c50a4670c58",
         "type": "github"
       },
       "original": {

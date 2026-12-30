@@ -48,9 +48,9 @@ let
     "claude-code/.claude/skills".source = "${ai}/skills";
     "claude-code/.claude/agents".source = "${ai}/agents";
     "codex/skills".source = "${ai}/skills";
-    "codex/config.toml".source = (pkgs.formats.toml { }).generate "codex-config.toml" {
+    "codex/config.toml".source = (pkgs.formats.toml { }).generate "codex-config.toml" (lib.importTOML "${inputs.dotfiles}/codex/.codex/config.toml" // {
       developer_instructions = builtins.readFile "${ai}/AGENTS.md";
-    };
+    });
   };
   privateEtc = pkgs.linkFarm "factory-agent-config" (lib.mapAttrsToList (name: file: {
     inherit name;
