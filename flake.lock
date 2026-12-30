@@ -71,11 +71,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1798636659,
-        "narHash": "sha256-eanxmCxw63CqBi8r6XWY7vn0Jxw3HSM+hpo7o681I3k=",
+        "lastModified": 1798646881,
+        "narHash": "sha256-28u6WSNN3t6mT7vwhfmmwm5oEjcPRlwIolxTqx6uZCg=",
         "owner": "leehosanganson",
         "repo": "dotfiles",
-        "rev": "86b134426a5baeffbb89469748a44c50a4670c58",
+        "rev": "2f279a85e3559aeaf1522d43a4d6a04c8b7e4ad0",
         "type": "github"
       },
       "original": {
@@ -93,11 +93,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649810,
-        "narHash": "sha256-uZC+U7WKuYzmjG6A9lywxL87W+MERQNTiLOU71IJxTQ=",
+        "lastModified": 1798587445,
+        "narHash": "sha256-IelP9daqy0fsYB2rqYCH0FHH3y6sdgs3GYMfGT9sdyo=",
         "owner": "leehosanganson",
         "repo": "factory",
-        "rev": "595b572d6eac17122c442ed89a15acb8b6ff8bee",
+        "rev": "9004560fed39b15b9a57982f6206159b0b2f8b9a",
         "type": "github"
       },
       "original": {
@@ -117,11 +117,11 @@
       },
       "locked": {
         "dir": "nixos/factory-worker",
-        "lastModified": 1798651256,
-        "narHash": "sha256-gZMzXkdjK5mtbVK1RIOKOks20dLUAe9F2mmoQb8uzno=",
+        "lastModified": 1798651276,
+        "narHash": "sha256-5a0hdVJskArvKC/u9tl3qtX7qppMFDVr/jpd5RMwQz4=",
         "owner": "leehosanganson",
         "repo": "homelab",
-        "rev": "947275057f2ea96eda16ff8676db1854da4cc407",
+        "rev": "4e3b62274496eb0d26c850fd60927aaa5d1e0435",
         "type": "github"
       },
       "original": {
