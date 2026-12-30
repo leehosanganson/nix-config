@@ -76,7 +76,8 @@ in
     pkgs.gcc
     pkgs.gnumake
     pkgs.gnutar
-    pkgs.go_1_26
+    # Factory needs the newest Go fixes, and the stable package set gets them first.
+    inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.go_1_26
     pkgs.gzip
     pkgs.jq
     pkgs.perl
