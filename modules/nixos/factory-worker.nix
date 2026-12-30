@@ -72,6 +72,7 @@ in
     node
     pkgs.chromium
     pkgs.curl
+    pkgs.diffutils
     pkgs.gawk
     pkgs.gcc
     pkgs.gnumake
