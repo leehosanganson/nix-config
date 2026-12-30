@@ -79,6 +79,7 @@ in
     pkgs.go_1_26
     pkgs.gzip
     pkgs.jq
+    pkgs.perl
     pkgs.postgresql_18
     pkgs.procps
     pkgs.python3
