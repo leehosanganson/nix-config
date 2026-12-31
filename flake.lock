@@ -71,11 +71,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1798646881,
-        "narHash": "sha256-28u6WSNN3t6mT7vwhfmmwm5oEjcPRlwIolxTqx6uZCg=",
+        "lastModified": 1798733535,
+        "narHash": "sha256-yHVmR8an6TW4xThftQ5D1dtL1u4iA86OUc7fHw5htfo=",
         "owner": "leehosanganson",
         "repo": "dotfiles",
-        "rev": "2f279a85e3559aeaf1522d43a4d6a04c8b7e4ad0",
+        "rev": "938a80cfb4175881050d1842b8fa677aade2234e",
         "type": "github"
       },
       "original": {
@@ -117,11 +117,11 @@
       },
       "locked": {
         "dir": "nixos/factory-worker",
-        "lastModified": 1798651276,
-        "narHash": "sha256-5a0hdVJskArvKC/u9tl3qtX7qppMFDVr/jpd5RMwQz4=",
+        "lastModified": 1798731736,
+        "narHash": "sha256-mxLKehrtaFanllad5F1itJsK9sclUa5ZtZjZJiM5sDg=",
         "owner": "leehosanganson",
         "repo": "homelab",
-        "rev": "4e3b62274496eb0d26c850fd60927aaa5d1e0435",
+        "rev": "6743dd2c041c5e7b513efcd658a2211aee9e254c",
         "type": "github"
       },
       "original": {
@@ -463,11 +463,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798588415,
-        "narHash": "sha256-urPpXHNd78Nfvqe7Vr3HQNc17Gq3l3IRobnxKcvjq94=",
+        "lastModified": 1798732048,
+        "narHash": "sha256-K2ZqmCsGjT/wQNkKsbpYmRBbGf3CP6hZQ+yabSFSkpQ=",
         "ref": "refs/heads/main",
-        "rev": "318bb27e6b2ee2022eabbccf7c9a77d4440ca308",
-        "revCount": 52,
+        "rev": "590c3674ad71f2c1785306c638633548b248b30b",
+        "revCount": 53,
         "type": "git",
         "url": "ssh://git@github.com/leehosanganson/sops.git"
       },

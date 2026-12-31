@@ -47,7 +47,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
     exit 1
   fi
 elif [[ -f /etc/NIXOS ]]; then
-  if sudo nixos-rebuild switch --flake .#$(hostname); then
+  if nixos-rebuild switch --sudo --flake ".#$(hostname)"; then
     # Commit the changes
     gen=$(nixos-rebuild list-generations | grep True | awk '{print $1}')
     git commit -m "$HOSTNAME NixOs Generation $gen: $(date +'%Y-%m-%d %H:%M:%S')"

@@ -32,6 +32,7 @@
     tldr
     opencode
     claude-code
+    antigravity-cli
     hunk
     uv
     gnumake
